@@ -1,0 +1,225 @@
+# owner: os.mosscode.meshtastic
+# table: meshtastic_texts
+title	Meshtastic	Meshtastic
+decimal	,	.
+me	Ich	Me
+waiting	Warte auf Antwort …	Waiting for an answer …
+nav.back	← Zurück	← Back
+nav.chats	← Chats	← Chats
+time.unknown	Zeit unbekannt	Time unknown
+time.dated	{1} {2}.{3}. {4}	{1} {3}/{2} {4}
+time.day_long	{1}, {2}.{3}.	{1}, {3}/{2}
+time.today	Heute	Today
+day.short.mo	Mo	Mon
+day.short.tu	Di	Tue
+day.short.we	Mi	Wed
+day.short.th	Do	Thu
+day.short.fr	Fr	Fri
+day.short.sa	Sa	Sat
+day.short.su	So	Sun
+day.long.mo	Montag	Monday
+day.long.tu	Dienstag	Tuesday
+day.long.we	Mittwoch	Wednesday
+day.long.th	Donnerstag	Thursday
+day.long.fr	Freitag	Friday
+day.long.sa	Samstag	Saturday
+day.long.su	Sonntag	Sunday
+dir.n	Norden	north
+dir.ne	Nordosten	north-east
+dir.e	Osten	east
+dir.se	Südosten	south-east
+dir.s	Süden	south
+dir.sw	Südwesten	south-west
+dir.w	Westen	west
+dir.nw	Nordwesten	north-west
+duration.days	{1} T. {2} Std.	{1} d {2} h
+duration.hours	{1} Std. {2} Min.	{1} h {2} min
+hops.unknown	Sprünge unbekannt	Hops unknown
+hops.direct	direkt	direct
+hops.one	{1} Sprung	{1} hop
+hops.other	{1} Sprünge	{1} hops
+hw.unknown	unbekanntes Gerät	unknown device
+hw.private	eigenes Gerät (z. B. Mosscode)	own device (e.g. Mosscode)
+hw.number	Gerät Nr. {1}	Device no. {1}
+role.client	leitet weiter	relays
+role.mute	leitet nicht weiter	does not relay
+role.router	Router	router
+role.other	besondere Rolle	special role
+battery.powered	am Strom	on power
+key.none	unverschlüsselt	not encrypted
+key.default	öffentlicher Standardschlüssel	public default key
+key.aes128	eigener Schlüssel (AES-128)	own key (AES-128)
+key.aes256	eigener Schlüssel (AES-256)	own key (AES-256)
+filter.all	alle	all
+filter.favourites	Favoriten	favourites
+filter.online	online	online
+filter.key	mit Schlüssel	with key
+quick.ok	OK	OK
+quick.omw	Bin unterwegs	On my way
+quick.fine	Alles gut hier	All good here
+quick.later	Melde mich später	Will get back to you later
+quick.where	Wo bist du?	Where are you?
+notify.all	alle	all
+notify.mentions	nur @mich	only @me
+notify.none	keine	none
+nodes.count.one	{1} Knoten	{1} node
+nodes.count.other	{1} Knoten	{1} nodes
+home.noradio	Das Funkmodul ist gerade nicht bereit. Ist Meshtastic im Store installiert?	The radio is not ready. Is Meshtastic installed in the store?
+home.me	Ich: {1} ({2}) · {3}, {4} online	Me: {1} ({2}) · {3}, {4} online
+home.unread	Nur ungelesene Chats ({1})	Only unread chats ({1})
+home.primary	Öffentlicher Kanal, noch keine Nachrichten	Public channel, no messages yet
+home.nomsg	Noch keine Nachrichten	No messages yet
+home.nodes	Knoten ({1})	Nodes ({1})
+home.add_channel	Kanal hinzufügen	Add channel
+home.search	Nachrichten durchsuchen	Search messages
+chat.removed	Entfernte Kanäle	Removed channels
+chat.sub.pki	direkt · Ende-zu-Ende verschlüsselt · Details	direct · end-to-end encrypted · details
+chat.sub.nokey	direkt · Schlüssel noch unbekannt · Details	direct · key not known yet · details
+chat.sub.gone	Knoten nicht mehr in der Liste	Node no longer in the list
+chat.sub.removed	Nachrichten entfernter Kanäle	Messages of removed channels
+chat.sub.channel	Kanal · {1} · Einstellungen	Channel · {1} · settings
+chat.empty	Noch keine Nachrichten.	No messages yet.
+chat.empty_channel	Noch keine Nachrichten. Alles, was hier geschrieben wird, hören alle im Kanal.	No messages yet. Everything written here is heard by everyone in the channel.
+chat.older	↑ Ältere Nachrichten	↑ Older messages
+chat.newer	↓ Neuere Nachrichten	↓ Newer messages
+chat.unread	Ungelesen	Unread
+chat.input	Nachricht …	Message …
+chat.input_channel	Nachricht an alle im Kanal …	Message to everyone in the channel …
+chat.clear	Verlauf löschen	Clear history
+msg.title	Nachricht	Message
+msg.sent	gesendet	sent
+msg.attempt	gesendet, Versuch {1}	sent, attempt {1}
+msg.delivered	zugestellt	delivered
+msg.heard	weitergegeben	passed on
+msg.failed	nicht zugestellt	not delivered
+msg.sent_at	Gesendet: {1}	Sent: {1}
+msg.from	Von {1} ({2}) · {3}	From {1} ({2}) · {3}
+msg.state	Stand: {1}	State: {1}
+msg.state_channel	Stand: gesendet; noch hat niemand sie weitergegeben (vielleicht ist niemand in Reichweite).	State: sent; nobody passed it on yet (maybe nobody is in range).
+msg.state_failed	Nicht zugestellt: {1}	Not delivered: {1}
+msg.signal	{1} · SNR {2} dB · {3} dBm	{1} · SNR {2} dB · {3} dBm
+msg.pki	Ende-zu-Ende verschlüsselt mit den Schlüsseln der Knoten.	End-to-end encrypted with the keys of the nodes.
+msg.legacy	Über den Kanal verschlüsselt (alte Art, alle im Kanal könnten mitlesen).	Encrypted with the channel (old way, everyone in the channel could read it).
+msg.channel_key	Mit dem Schlüssel des Kanals verschlüsselt.	Encrypted with the channel's key.
+msg.reply_mention	Im Kanal antworten (@Name)	Reply in the channel (@name)
+msg.reply_direct	Direkt antworten	Reply directly
+msg.sender	Absender ansehen	Show the sender
+msg.resend	Erneut senden	Send again
+msg.delete	Nachricht löschen	Delete message
+err.no_answer	keine Bestätigung	no acknowledgement
+err.no_route	kein Weg zum Ziel	no route to the destination
+err.nak	abgelehnt	refused
+err.no_channel	der Empfänger kennt den Kanal nicht	the recipient does not know the channel
+err.too_large	zu lang	too long
+err.pki	Schlüssel passt nicht oder ist unbekannt	key does not match or is unknown
+err.other	Fehler im Netz	network error
+nodes.title	Knoten ({1})	Nodes ({1})
+nodes.sort	zuletzt gehört|Name	last heard|name
+nodes.sort_pos	zuletzt gehört|Name|Entfernung	last heard|name|distance
+nodes.search	Suchen: Name oder !id …	Search: name or !id …
+nodes.none_match	Kein Knoten passt.	No node matches.
+nodes.empty	Noch keine Knoten gehört. Knoten melden sich etwa alle drei Stunden; „Mich bekannt machen“ fragt nicht nach, sorgt aber dafür, dass andere dich kennen.	No nodes heard yet. Nodes announce themselves about every three hours; “Announce me” does not ask, but lets others know you.
+nodes.page	Weitere Knoten (Seite {1} von {2})	More nodes (page {1} of {2})
+nodes.announce	Mich bekannt machen	Announce me
+node.heard	Zuletzt gehört: {1} · {2} · SNR {3} dB · {4} dBm	Last heard: {1} · {2} · SNR {3} dB · {4} dBm
+node.device	{1} · {2}	{1} · {2}
+node.battery	Akku {1} · läuft seit {2} · Kanal {3} % belegt, selbst {4} % gesendet	Battery {1} · up {2} · channel {3} % busy, sent {4} % itself
+node.position	Position {1}, {2} · {3} m{4}	Position {1}, {2} · {3} m{4}
+node.distance	 · {1} nach {2}	 · {1} to the {2}
+node.key	Schlüssel {1}: Direktnachrichten sind Ende-zu-Ende verschlüsselt.	Key {1}: direct messages are end-to-end encrypted.
+node.nokey	Schlüssel unbekannt: Direktnachrichten gehen erst, wenn seine Knoteninfo da ist.	Key unknown: direct messages work once its node info has arrived.
+node.favourite	Favorit	Favourite
+node.mute	Stumm (keine Mitteilungen)	Muted (no notifications)
+node.ignore	Ignorieren (Nachrichten verwerfen)	Ignore (drop its messages)
+node.trace	Traceroute	Traceroute
+node.ask_info	Knoteninfo anfordern	Ask for node info
+node.ask_pos	Position anfordern	Ask for position
+node.write	Nachricht schreiben	Write a message
+node.write_nokey	Nachricht schreiben (Schlüssel wird angefragt)	Write a message (asks for the key)
+node.forget	Knoten vergessen	Forget node
+trace.title	Traceroute	Traceroute
+trace.no_answer	Keine Antwort nach einer Minute.	No answer within a minute.
+trace.there	Hin: {1}	There: {1}
+trace.back	Zurück: {1}	Back: {1}
+trace.time	Antwort nach {1} s	Answer after {1} s
+channel.primary	Hauptkanal · {1}. Er bestimmt auch die Frequenz.	Primary channel · {1}. It also sets the frequency.
+channel.secondary	Weiterer Kanal · {1}	Secondary channel · {1}
+channel.rename	Umbenennen …	Rename …
+channel.rename_primary	Umbenennen (leer = Name der Voreinstellung) …	Rename (empty = the preset's name) …
+channel.notify	Mitteilungen	Notifications
+channel.share	Teilen (QR-Code und Link)	Share (QR code and link)
+channel.share_title	Mit der Meshtastic-App scannen	Scan with the Meshtastic app
+channel.remove	Kanal entfernen	Remove channel
+add.title	Kanal hinzufügen	Add channel
+add.new	Neuer Kanal	New channel
+add.new_hint	Mit zufälligem Schlüssel; teile ihn danach per QR-Code mit den anderen.	With a random key; then share it with the others by QR code.
+add.new_input	Name (bis 11 Zeichen) …	Name (up to 11 characters) …
+add.link	Aus einem Link	From a link
+add.link_hint	Link aus der Meshtastic-App (meshtastic.org/e/#…). Lange Links passen nicht ins Feld: lege sie als clipboard.txt in den Ordner der App auf der Karte.	Link from the Meshtastic app (meshtastic.org/e/#…). Long links do not fit the field: put them as clipboard.txt in the app's folder on the card.
+add.link_input	https://meshtastic.org/e/#…	https://meshtastic.org/e/#…
+add.clipboard	Link aus clipboard.txt übernehmen	Take the link from clipboard.txt
+settings.title	Einstellungen	Settings
+settings.name	{1} ({2}) · {3}	{1} ({2}) · {3}
+settings.long_input	Langer Name …	Long name …
+settings.short_input	Kurzname (bis 4 Zeichen) …	Short name (up to 4 characters) …
+settings.notify_new	Mitteilung bei neuen Knoten	Notify about new nodes
+settings.radio	Funk	Radio
+settings.radio_now	{1} · {2} MHz (EU 868) · gesendet in der letzten Stunde: {3} s von {4} s · weitergeleitet: {5}	{1} · {2} MHz (EU 868) · sent in the last hour: {3} s of {4} s · relayed: {5}
+settings.preset	Voreinstellung\n{1}	Preset\n{1}
+settings.preset_hint	Alle im Netz brauchen dieselbe Voreinstellung; üblich ist LongFast. Weiter heißt langsamer: Nachrichten brauchen länger und belegen den Funk länger.	Everyone in the network needs the same preset; LongFast is usual. Farther means slower: messages take longer and keep the air busy longer.
+preset.title	Voreinstellung	Preset
+preset.long_slow	am weitesten, sehr langsam	farthest, very slow
+preset.long_mod	sehr weit, langsam	very far, slow
+preset.long_fast	weit; die übliche (Standard)	far; the usual one (default)
+preset.medium_slow	mittel, etwas schneller	medium, a bit faster
+preset.medium_fast	mittel, schnell (dichte Netze)	medium, fast (dense networks)
+preset.short_slow	nah, schnell	near, fast
+preset.short_fast	nah, am schnellsten	near, fastest
+settings.relay	Pakete anderer weiterleiten	Relay packets of others
+settings.hops	Sprünge für eigene Nachrichten	Hops for own messages
+settings.position	Eigene Position	Own position
+settings.pos_own	{1}, {2}	{1}, {2}
+settings.pos_none	Keine Position eingetragen (das Gerät hat kein GPS).	No position entered (the device has no GPS).
+settings.pos_input	Position: 52,52 13,40 (- entfernt) …	Position: 52.52 13.40 (- removes) …
+settings.share_pos	Position mitsenden	Share the position
+settings.info_every	Knoteninfo automatisch senden	Send node info automatically
+settings.info_hours	aus|1 h|3 h|6 h|12 h	off|1 h|3 h|6 h|12 h
+settings.quick	Schnellnachrichten bearbeiten	Edit quick messages
+settings.about	Eigener Schlüssel {1}. Knoten und Nachrichten liegen auf der SD-Karte. Meshtastic® ist eine Marke von Meshtastic LLC; diese App ist eine eigene Umsetzung.	Own key {1}. Nodes and messages are kept on the SD card. Meshtastic® is a trademark of Meshtastic LLC; this app is an independent implementation.
+quick.title	Schnellnachrichten	Quick messages
+quick.hint	Antippen löscht eine; bis zu sechs.	Tap one to delete it; up to six.
+quick.input	Neue Schnellnachricht …	New quick message …
+search.title	Suchen	Search
+search.input	Wort in Nachrichten …	Word in messages …
+search.none	Nichts gefunden.	Nothing found.
+confirm.delete	Wirklich löschen? Nochmal tippen.	Really delete? Tap again.
+confirm.forget	Wirklich vergessen? Nochmal tippen.	Really forget? Tap again.
+confirm.clear	Ganzen Verlauf löschen? Nochmal tippen.	Clear the whole history? Tap again.
+confirm.remove	Kanal entfernen? Nochmal tippen.	Remove the channel? Tap again.
+hint.nokey	Sein Schlüssel ist noch nicht da; ich habe ihn angefragt. Gleich nochmal versuchen.	Its key has not arrived yet; I asked for it. Try again in a moment.
+hint.nokey_asked	Schlüssel angefragt: Schreiben geht, sobald die Knoteninfo da ist.	Key asked for: writing works once the node info has arrived.
+hint.busy	Gerade zu viel in der Warteschlange. Gleich nochmal versuchen.	Too much waiting to be sent. Try again in a moment.
+hint.send_failed	Senden ging nicht.	Sending did not work.
+hint.failed	Das ging nicht.	That did not work.
+hint.saved	Gespeichert.	Saved.
+hint.resent	Erneut gesendet.	Sent again.
+hint.asked	Angefragt; die Antwort erscheint hier.	Asked; the answer shows here.
+hint.announced	Knoteninfo gesendet.	Node info sent.
+hint.forgotten	Knoten vergessen; er kommt mit seiner nächsten Knoteninfo wieder.	Node forgotten; it comes back with its next node info.
+hint.removed	Kanal entfernt.	Channel removed.
+hint.name_long	Der Name ist leer oder zu lang.	The name is empty or too long.
+hint.short_long	Der Kurzname hat höchstens 4 Zeichen.	The short name has at most 4 characters.
+hint.channels_full	Alle vier Kanalplätze sind belegt.	All four channel slots are taken.
+hint.channel_new	Kanal „{1}“ angelegt. Teile ihn mit dem QR-Code unten.	Channel “{1}” created. Share it with the QR code below.
+hint.imported	{1} Kanal/Kanäle übernommen.	{1} channel(s) added.
+hint.import_known	Diese Kanäle gibt es hier schon.	These channels are here already.
+hint.link_bad	Das ist kein gültiger Meshtastic-Kanal-Link.	That is not a valid Meshtastic channel link.
+hint.nocard	Keine SD-Karte.	No SD card.
+hint.noclip	clipboard.txt fehlt im Ordner der App auf der Karte.	clipboard.txt is missing in the app's folder on the card.
+hint.clip_nolink	In clipboard.txt steht kein gültiger Kanal-Link.	clipboard.txt holds no valid channel link.
+hint.preset	Neu: {1}. Der Funk folgt sofort.	Now {1}. The radio follows at once.
+hint.pos_first	Erst eine Position eintragen.	Enter a position first.
+hint.pos_format	Bitte so: 52,52 13,40 oder 52.52, 13.40	Please like this: 52.52 13.40 or 52,52 13,40
+hint.pos_saved	Position gespeichert (wird nicht gesendet).	Position saved (not sent).
+hint.pos_shared	Position gespeichert und wird mitgesendet.	Position saved and shared.
+hint.pos_removed	Position entfernt.	Position removed.

@@ -1,16 +1,19 @@
 # STATUS – Meshtastic-App (`os.mosscode.meshtastic`)
 
 ## Aktueller Stand
-- Repo angelegt (01.12.2026), noch ohne Code. Konzept: `docs/meshtastic.md` im OS-Repo.
+- Version 0.1.0 (für Mosscode 0.32.0, Gate-ABI 0.18): Chats, Chat, Nachricht, Knoten, Knotendetails mit Traceroute, Kanäle (neu, teilen per QR-Code/Link, aus Link übernehmen), Suche, Einstellungen mit eigener Seite für die Voreinstellung. Im Simulator mit dem Meshtastic-Echo-Partner `mc_mt_echo` getestet (Demo-Bilder 61–71 im OS).
 
 ## Offene Aufgaben
-- OS: Sync-Word in `mc_radio` (Meshtastic 0x2B), Dienst `mc_mtastic` (L3), Gate-Ops für C-Apps.
-- App M1: Kanal-Chat (LongFast, Standardschlüssel), Knotenliste, Einstellungen (Name, Kurzname, Voreinstellung).
-- Danach M2 (PKI-Direktnachrichten, Bestätigung) und M3.
-- Als Submodul `apps/app_meshtastic` ins OS, sobald es baut; im Store als optionale eingebaute App neben MeshCore.
+- Auf dem Gerät mit echten Meshtastic-Knoten und der Meshtastic-App (Android/iOS) prüfen, am besten am 40C3: Mitlesen im LongFast-Kanal, DM an ein Handy, Kanal-Link per QR-Code in die Meshtastic-App, Traceroute über fremde Router.
+- Auf dem echten Panel: Länge der Texte, Lesbarkeit der Knotenliste.
+- Französisch und Polnisch in den Sprachpaketen von Muttersprachlern gegenlesen lassen.
+- Später: Karte als Grafik, Emoji-Reaktionen, Wegpunkte.
 
 ## Entscheidungen
-- Eigene Umsetzung des Client-Teils statt Port der Meshtastic-Firmware (Begründung im Konzept).
+- Eigene Umsetzung des Client-Teils statt Port der Meshtastic-Firmware (Begründung in `docs/meshtastic.md` im OS-Repo).
+- Voreinstellungen auf einer eigenen Seite mit Erklärung statt einer Auswahlleiste: sieben Namen passen nicht nebeneinander.
+- Neue Kanalschlüssel erzeugt das OS (`mc_gate_mt_channel_new`), weil Apps keine Zufallsquelle haben.
+- Lange Kanal-Links passen nicht ins Eingabefeld (80 Zeichen): Übernehmen auch aus `clipboard.txt`, wie in der MeshCore-App.
 
 ## Bekannte Probleme
 - Keine.
