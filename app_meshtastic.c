@@ -102,6 +102,8 @@ typedef struct {
     int older;                   /* pages back from the newest */
     uint32_t msg_seq;            /* message of the details screen */
     char reply[48];              /* prefilled text of the compose input */
+    char compose[MC_UI_TEXTAREA_BUF];   /* text of the compose area */
+    char compose_old[MC_UI_TEXTAREA_BUF]; /* its saved draft */
 
     /* nodes */
     bool unread_only;
@@ -611,12 +613,13 @@ static void draft_save(page_t *p)
     if (p->screen != S_CHAT || !p->input) {
         return;
     }
-    char k[16], t[MC_UI_INPUT_BUF] = "", old[MC_UI_INPUT_BUF];
+    char k[16];
     draft_key(p, k);
-    mc_gate_ui_get_text(p->app, p->input, t, sizeof(t));
-    draft_load(p, old, sizeof(old));
-    if (strcmp(t, old) != 0) { /* flash: write only changes */
-        mc_gate_kv_set(p->app, k, t, strlen(t) + 1);
+    p->compose[0] = '\0';
+    mc_gate_ui_get_text(p->app, p->input, p->compose, sizeof(p->compose));
+    draft_load(p, p->compose_old, sizeof(p->compose_old));
+    if (strcmp(p->compose, p->compose_old) != 0) { /* flash: write only changes */
+        mc_gate_kv_set(p->app, k, p->compose, strlen(p->compose) + 1);
     }
 }
 
@@ -986,15 +989,14 @@ static void show_chat(page_t *p)
             }
             on_tap(p, add(p, MC_UI_ROOT, MC_UI_CHIPS, chips), A_QUICK_PICK, -1);
         }
-        p->input = add(p, MC_UI_ROOT, MC_UI_INPUT, direct ? T(CHAT_INPUT) : T(CHAT_INPUT_CHANNEL));
-        char draft[MC_UI_INPUT_BUF];
+        p->input = add(p, MC_UI_ROOT, MC_UI_TEXTAREA, direct ? T(CHAT_INPUT) : T(CHAT_INPUT_CHANNEL));
         if (p->reply[0]) {
             mc_gate_ui_set_text(p->app, p->input, p->reply);
             p->reply[0] = '\0';
         } else {
-            draft_load(p, draft, sizeof(draft));
-            if (draft[0]) {
-                mc_gate_ui_set_text(p->app, p->input, draft);
+            draft_load(p, p->compose, sizeof(p->compose));
+            if (p->compose[0]) {
+                mc_gate_ui_set_text(p->app, p->input, p->compose);
             }
         }
     }
@@ -1658,6 +1660,13 @@ static void back(page_t *p)
 
 static void send_text(page_t *p, const char *t)
 {
+    size_t len = strlen(t);
+    if (len > MC_GATE_MT_TEXT_MAX) { /* keep the draft and say by how much */
+        mc_text_fmt(p->hint_buf, sizeof(p->hint_buf), T(HINT_TOO_LONG), NUM(len), NUM(MC_GATE_MT_TEXT_MAX));
+        p->hint = p->hint_buf;
+        show(p, S_CHAT);
+        return;
+    }
     mc_err_t err = chat_direct(p) ? mc_gate_mt_send_direct(p->app, p->chat_peer, t)
                                   : mc_gate_mt_send_channel(p->app, p->chat_channel, t);
     if (err == MC_OK) {
@@ -1745,16 +1754,17 @@ static void set_prefs(page_t *p, const mc_gate_mt_prefs_t *pr, const char *ok)
 
 static void on_input(page_t *p)
 {
+    if (p->screen == S_CHAT) {
+        if (mc_gate_ui_get_text(p->app, p->input, p->compose, sizeof(p->compose)) == MC_OK && p->compose[0]) {
+            send_text(p, p->compose);
+        }
+        return;
+    }
     char t[MC_UI_INPUT_BUF] = "";
     if (mc_gate_ui_get_text(p->app, p->input, t, sizeof(t)) != MC_OK && p->screen != S_NODES) {
         return;
     }
     switch (p->screen) {
-    case S_CHAT:
-        if (t[0]) {
-            send_text(p, t);
-        }
-        break;
     case S_NODES:
         copy(p->node_query, sizeof(p->node_query), t);
         p->node_page = 0;

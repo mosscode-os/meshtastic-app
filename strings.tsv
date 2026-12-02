@@ -200,6 +200,7 @@ hint.nokey	Sein Schlüssel ist noch nicht da; ich habe ihn angefragt. Gleich noc
 hint.nokey_asked	Schlüssel angefragt: Schreiben geht, sobald die Knoteninfo da ist.	Key asked for: writing works once the node info has arrived.
 hint.busy	Gerade zu viel in der Warteschlange. Gleich nochmal versuchen.	Too much waiting to be sent. Try again in a moment.
 hint.send_failed	Senden ging nicht.	Sending did not work.
+hint.too_long	Zu lang: {1} von höchstens {2} Bytes (Umlaute zählen doppelt). Bitte kürzen.	Too long: {1} of at most {2} bytes (accented letters count double). Please shorten it.
 hint.failed	Das ging nicht.	That did not work.
 hint.saved	Gespeichert.	Saved.
 hint.resent	Erneut gesendet.	Sent again.
