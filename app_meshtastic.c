@@ -26,7 +26,7 @@ static mc_app_t *s_app;
 const mc_app_manifest_t app_meshtastic_manifest = {
     .id = "os.mosscode.meshtastic",
     .name = "Meshtastic",
-    .version = "0.1.0",
+    .version = "0.2.0",
     .caps = MC_CAP_LORA_TX | MC_CAP_LORA_RX | MC_CAP_SD, /* SD: links in clipboard.txt */
     .psram_kib = 48,
     .stack_kib = 8,
