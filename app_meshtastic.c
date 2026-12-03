@@ -193,7 +193,7 @@ static const char *sstr(char *b, long v)
 
 static void count_text(char *out, size_t size, unsigned n, unsigned one, unsigned other)
 {
-    mc_text_fmt(out, size, text(n == 1 ? one : other), NUM(n));
+    mc_text_fmt(out, size, mc_gate_text_n(s_app, &meshtastic_texts, one, other, n), NUM(n));
 }
 
 static void hops_text(char *out, size_t size, unsigned n)

@@ -1,6 +1,7 @@
 # STATUS – Meshtastic-App (`os.mosscode.meshtastic`)
 
 ## Aktueller Stand
+- Version 0.2.1 (für Mosscode 0.37.0, Gate-ABI 0.22): Zahlen mit den Mehrzahlformen der Sprache (`mc_gate_text_n`), z. B. polnisch 2 przeskoki, 5 przeskoków.
 - Version 0.2.0 (für Mosscode 0.36.0, Gate-ABI 0.20): Nachrichten im mehrzeiligen Feld, bis 200 Bytes; zu lange werden mit Hinweis zurückgehalten statt abgeschnitten.
 - Version 0.1.0 (für Mosscode 0.32.0, Gate-ABI 0.18): Chats, Chat, Nachricht, Knoten, Knotendetails mit Traceroute, Kanäle (neu, teilen per QR-Code/Link, aus Link übernehmen), Suche, Einstellungen mit eigener Seite für die Voreinstellung. Im Simulator mit dem Meshtastic-Echo-Partner `mc_mt_echo` getestet (Demo-Bilder 61–71 im OS).
 
