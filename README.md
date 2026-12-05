@@ -1,48 +1,84 @@
-# Meshtastic-App für Mosscode
+# Meshtastic app for Mosscode
 
-Eingebaute C-App für [Mosscode](https://github.com/mosscode-os/mosscode): Chat
-und Knoten im [Meshtastic](https://meshtastic.org)-Netz über das LoRa-Modul des
-PaperMono, als Alternative zur MeshCore-App. Es läuft immer nur eines der beiden
-Netze; gewählt wird im Store unter „Eingebaut“ (Meshtastic installieren ersetzt
-MeshCore, dessen Daten bleiben erhalten).
+**English** · [Deutsch](README.de.md)
 
-Das Protokoll setzt der OS-Dienst `mc_mtastic` um (eigene Umsetzung des
-Client-Teils, kein Port der Firmware); die App spricht wie jede App nur über
-das Gate (`mc_gate_mt_*`, Gate-ABI 0.18) mit dem OS. Beschreibung von Dienst,
-Protokoll und Tests:
+> [!WARNING]
+> **Never tested on real hardware.** Mosscode has so far only run in the desktop simulator and in host tests. The drivers for the M5Stack PaperMono (e-paper, touch, LoRa, NFC, power) have not run on a real device yet; hardware bring-up starts in mid-December 2026. Flashing may fail or leave the device in a state that needs recovery. Use at your own risk.
+
+Built-in C app for [Mosscode](https://github.com/mosscode-os/mosscode): chat
+and nodes in the [Meshtastic](https://meshtastic.org) network over the
+PaperMono's LoRa module, as an alternative to the MeshCore app. Only one of the
+two networks runs at a time; you choose in the store under "Built-in"
+(installing Meshtastic replaces MeshCore, whose data is kept).
+
+The OS service `mc_mtastic` implements the protocol (own implementation of the
+client part, not a port of the firmware); like every app, the app talks to the
+OS only through the gate (`mc_gate_mt_*`, gate ABI 0.18). A description of the
+service, the protocol and the tests is in
 [`docs/meshtastic.md`](https://github.com/mosscode-os/mosscode/blob/main/docs/meshtastic.md)
-im OS-Repo.
+in the OS repo.
 
-## Was die App kann
+## Screenshots
 
-- **Chats:** Kanäle zuerst (der öffentliche LongFast-Kanal mit dem
-  Standardschlüssel ist immer da), dann Direktchats nach der neuesten
-  Nachricht, mit Ungelesen-Zählern und Filter „nur ungelesene“.
-- **Chat:** Tages- und Ungelesen-Trenner, Schnellnachrichten, Entwürfe; unter
-  jeder eigenen Nachricht ihr Zustand: gesendet, weitergegeben (Kanal: jemand
-  hat sie weitergesendet), zugestellt (direkt: der Empfänger hat bestätigt)
-  oder nicht zugestellt (mit Grund).
-- **Direktnachrichten** sind Ende-zu-Ende verschlüsselt (PKI mit X25519, wie
-  Meshtastic ab 2.5). Fehlt der Schlüssel eines Knotens, fragt die App seine
-  Knoteninfo an.
-- **Knoten:** Filter (alle, Favoriten, online, mit Schlüssel), Sortierung
-  (zuletzt gehört, Name, Entfernung), Suche nach Name oder `!id`. Details mit
-  Signal, Gerät, Akku, Position (Entfernung und Richtung von der eigenen),
-  Schlüssel-Fingerabdruck, Favorit/stumm/ignorieren, Traceroute mit Hin- und
-  Rückweg und SNR je Sprung, Knoteninfo oder Position anfordern, vergessen.
-- **Kanäle:** neuer Kanal mit zufälligem 256-Bit-Schlüssel, Teilen als QR-Code
-  und Link (`https://meshtastic.org/e/#…`, mit der Meshtastic-App scannbar),
-  Übernehmen aus einem Link (Eingabefeld oder `clipboard.txt` im Ordner der
-  App auf der SD-Karte), Mitteilungen je Kanal, umbenennen, entfernen.
-- **Einstellungen:** langer und kurzer Name, Voreinstellung (LongFast u. a.,
-  EU 868 MHz), Weiterleiten an/aus, Sprünge, eigene Position (von Hand, nur
-  wenn „mitsenden“ an ist), automatische Knoteninfo, Sendezeit der letzten
-  Stunde (10 % erlaubt), Schnellnachrichten.
+*Screenshots from the simulator, German UI.*
 
-Texte auf Deutsch und Englisch in `strings.tsv` (erzeugt mit
-`tools/lang/gen_strings.py` aus dem OS-Repo).
+<table>
+<tr>
+<td align="center"><img src="docs/images/61-meshtastic-im-store.png" width="200" alt="In the store"><br>In the store</td>
+<td align="center"><img src="docs/images/62-startbildschirm-mit-meshtastic.png" width="200" alt="Home screen"><br>Home screen</td>
+<td align="center"><img src="docs/images/63-meshtastic-chats.png" width="200" alt="Chats"><br>Chats</td>
+<td align="center"><img src="docs/images/64-meshtastic-kanal.png" width="200" alt="Channel"><br>Channel</td>
+</tr>
+</table>
 
-Meshtastic® ist eine Marke von Meshtastic LLC. Diese App und der Dienst sind
-eine eigene, unabhängige Umsetzung.
+<table>
+<tr>
+<td align="center"><img src="docs/images/65-meshtastic-knoten.png" width="200" alt="Nodes"><br>Nodes</td>
+<td align="center"><img src="docs/images/66-meshtastic-traceroute.png" width="200" alt="Traceroute"><br>Traceroute</td>
+<td align="center"><img src="docs/images/67-meshtastic-direktchat.png" width="200" alt="Direct chat"><br>Direct chat</td>
+<td align="center"><img src="docs/images/68-meshtastic-nachricht.png" width="200" alt="Message"><br>Message</td>
+</tr>
+</table>
 
-Lizenz: MIT (`LICENSE`).
+<table>
+<tr>
+<td align="center"><img src="docs/images/69-meshtastic-neuer-kanal-qr.png" width="200" alt="New channel as QR code"><br>New channel as QR code</td>
+<td align="center"><img src="docs/images/70-meshtastic-einstellungen.png" width="200" alt="Settings"><br>Settings</td>
+<td align="center"><img src="docs/images/71-meshtastic-voreinstellungen.png" width="200" alt="Presets"><br>Presets</td>
+</tr>
+</table>
+
+## What the app can do
+
+- **Chats:** channels first (the public LongFast channel with the default key
+  is always there), then direct chats by newest message, with unread counters
+  and an "unread only" filter.
+- **Chat:** day and unread dividers, quick messages, drafts; below each of your
+  own messages its state: sent, relayed (channel: someone rebroadcast it),
+  delivered (direct: the recipient acknowledged it) or not delivered (with the
+  reason).
+- **Direct messages** are end-to-end encrypted (PKI with X25519, as in
+  Meshtastic since 2.5). If a node's key is missing, the app requests its node
+  info.
+- **Nodes:** filters (all, favorites, online, with key), sorting (last heard,
+  name, distance), search by name or `!id`. Details with signal, device,
+  battery, position (distance and direction from your own), key fingerprint,
+  favorite/mute/ignore, traceroute with outbound and return path and SNR per
+  hop, request node info or position, forget.
+- **Channels:** new channel with a random 256-bit key, share as QR code and
+  link (`https://meshtastic.org/e/#…`, scannable with the Meshtastic app),
+  import from a link (input field or `clipboard.txt` in the app's folder on
+  the SD card), notifications per channel, rename, remove.
+- **Settings:** long and short name, preset (LongFast and others, EU 868 MHz),
+  relaying on/off, hops, own position (manual, only if "share" is on),
+  automatic node info, airtime of the last hour (10 % allowed), quick
+  messages.
+
+Texts in German and English in `strings.tsv` (generated with
+`tools/lang/gen_strings.py` from the OS repo).
+
+*Meshtastic® is a registered trademark of Meshtastic LLC. Mosscode is an independent project and not affiliated with or endorsed by Meshtastic LLC; the client part is an own implementation in C, not a port of the Meshtastic firmware.*
+
+Status: version 0.2.1, implemented and so far tested only in the simulator.
+
+License: MIT (`LICENSE`).
